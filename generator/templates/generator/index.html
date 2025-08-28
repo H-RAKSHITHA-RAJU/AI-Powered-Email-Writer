@@ -1,0 +1,43 @@
+<!-- generator/templates/generator/index.html -->
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>AI Email Writer</title>
+    <style>
+        body { font-family: sans-serif; max-width: 800px; margin: 40px auto; padding: 20px; }
+        form { display: flex; flex-direction: column; gap: 15px; }
+        textarea, select, button { font-size: 16px; padding: 10px; border-radius: 5px; border: 1px solid #ccc; }
+        button { background-color: #007bff; color: white; cursor: pointer; }
+        h1, h2 { color: #333; }
+        .result { background-color: #f5f5f5; padding: 15px; border-radius: 5px; white-space: pre-wrap; }
+    </style>
+</head>
+<body>
+
+    <h1>AI Email Writer</h1>
+    <p>Enter your key points and select a tone. The AI will generate a professional email for you.</p>
+
+    <form method="post">
+        {% csrf_token %}
+        <textarea name="bullet_points" rows="6" placeholder="- Discuss Q3 sales results&#10;- Plan next steps for the marketing campaign&#10;- Schedule a meeting for Friday" required></textarea>
+
+        <select name="tone">
+            <option value="professional">Professional</option>
+            <option value="friendly">Friendly</option>
+            <option value="persuasive">Persuasive</option>
+        </select>
+
+        <button type="submit">Generate Email</button>
+    </form>
+
+    {% if generated_email %}
+        <h2>Generated Email:</h2>
+        <div class="result">
+            <p>{{ generated_email }}</p>
+        </div>
+    {% endif %}
+
+</body>
+</html>
